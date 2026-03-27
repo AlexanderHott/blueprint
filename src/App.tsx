@@ -123,7 +123,7 @@ const api = {
       mutationFn: async ({ prompt, schemaUrl }: { prompt: string; schemaUrl: string }) => {
         const json = await fetch(schemaUrl).then((res) => res.json());
         const schema = jsonSchema(json);
-        const examples = [] as string[];
+        // const examples = [] as string[];
 
         const result = await generateText({
           model: ollama("llama3.2"),
@@ -176,7 +176,7 @@ function ModelList() {
   const { data: models } = useSuspenseQuery(api.listModels());
   const [schemaUrl, setSchemaUrl] = useState("");
   const [prompt, setPrompt] = useState("");
-  const [output, setOutput] = useState();
+  const [output, setOutput] = useState<unknown>();
   const generateMutation = useMutation(api.generateSchemaInstance());
 
   return (
